@@ -701,7 +701,7 @@ list_sf_pptrs(
 	sfe = libxfs_attr_sf_firstentry(hdr);
 	for (i = 0; i < hdr->count; i++) {
 		pptr_emit(ip, sfe->flags, sfe->nameval, sfe->namelen,
-				sfe->nameval + sfe->valuelen, sfe->valuelen);
+				sfe->nameval + sfe->namelen, sfe->valuelen);
 
 		sfe = xfs_attr_sf_nextentry(sfe);
 	}
