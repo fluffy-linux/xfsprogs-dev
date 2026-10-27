@@ -51,7 +51,8 @@ extern struct kmem_cache *xfs_trans_cache;
 
 /* fake up iomap, (not) used in xfs_bmap.[ch] */
 #define IOMAP_F_SHARED				0x04
-#define xfs_bmbt_to_iomap(a, b, c, d, e, f)	((void) 0)
+#define xfs_bmbt_to_iomap(ip, iomap, got, mapping_flags, iomap_flags, seq) \
+		((void)iomap_flags)
 
 /* fake up kernel's iomap, (not) used in xfs_bmap.[ch] */
 struct iomap {
