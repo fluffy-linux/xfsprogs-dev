@@ -144,7 +144,7 @@ construct_records_per_block(
 	char		*toktag;
 	struct btmap	*m;
 	unsigned int	record_size, key_size, ptr_size;
-	char		*p;
+	const char	*p;
 	int		i, ret;
 
 	for (i = 0, m = maps; i < ARRAY_SIZE(maps); i++, m++) {
