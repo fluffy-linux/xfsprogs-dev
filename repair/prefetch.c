@@ -1024,7 +1024,6 @@ do_inode_prefetch(
 {
 	int			i;
 	struct workqueue	queue;
-	int			queues_started = 0;
 
 	/*
 	 * If the previous phases of repair have not overflowed the buffer
@@ -1067,7 +1066,6 @@ do_inode_prefetch(
 		wargs->func = func;
 
 		queue_work(&queue, prefetch_ag_range_work, 0, wargs);
-		queues_started++;
 
 		if (wargs->end_ag >= mp->m_sb.sb_agcount)
 			break;
