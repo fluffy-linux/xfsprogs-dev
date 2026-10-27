@@ -6,21 +6,21 @@
 #ifndef __LIBFROG_CONVERT_H__
 #define __LIBFROG_CONVERT_H__
 
-extern int64_t	cvt_s64(char *s, int base);
-extern int32_t	cvt_s32(char *s, int base);
-extern int16_t	cvt_s16(char *s, int base);
+int64_t	cvt_s64(const char *s, int base);
+int32_t	cvt_s32(const char *s, int base);
+int16_t	cvt_s16(const char *s, int base);
 
-extern uint64_t	cvt_u64(char *s, int base);
-extern uint32_t	cvt_u32(char *s, int base);
-extern uint16_t	cvt_u16(char *s, int base);
+uint64_t cvt_u64(const char *s, int base);
+uint32_t cvt_u32(const char *s, int base);
+uint16_t cvt_u16(const char *s, int base);
 
-extern long long cvtnum(size_t blocksize, size_t sectorsize, const char *s);
-extern void cvtstr(double value, char *str, size_t sz);
-extern time64_t cvttime(char *s);
+long long cvtnum(size_t blocksize, size_t sectorsize, const char *s);
+void cvtstr(double value, char *str, size_t sz);
+time64_t cvttime(const char *s);
 
-extern uid_t	uid_from_string(char *user);
-extern gid_t	gid_from_string(char *group);
-extern prid_t	prid_from_string(char *project);
+uid_t uid_from_string(const char *user);
+gid_t gid_from_string(const char *group);
+prid_t prid_from_string(const char *project);
 
 #define EXABYTES(x)	((unsigned long long)(x) << 60)
 #define PETABYTES(x)	((unsigned long long)(x) << 50)

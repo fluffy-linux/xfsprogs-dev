@@ -29,7 +29,7 @@ numlen(
  */
 int64_t
 cvt_s64(
-	char		*s,
+	const char	*s,
 	int		base)
 {
 	long long	i;
@@ -59,7 +59,7 @@ cvt_s64(
  */
 int32_t
 cvt_s32(
-	char		*s,
+	const char	*s,
 	int		base)
 {
 	int64_t		i;
@@ -82,7 +82,7 @@ cvt_s32(
  */
 int16_t
 cvt_s16(
-	char		*s,
+	const char	*s,
 	int		base)
 {
 	int64_t		i;
@@ -105,7 +105,7 @@ cvt_s16(
  */
 uint64_t
 cvt_u64(
-	char			*s,
+	const char		*s,
 	int			base)
 {
 	unsigned long long	i;
@@ -135,7 +135,7 @@ cvt_u64(
  */
 uint32_t
 cvt_u32(
-	char		*s,
+	const char	*s,
 	int		base)
 {
 	uint64_t	i;
@@ -158,7 +158,7 @@ cvt_u32(
  */
 uint16_t
 cvt_u16(
-	char		*s,
+	const char	*s,
 	int		base)
 {
 	uint64_t	i;
@@ -266,7 +266,7 @@ cvtstr(
 
 time64_t
 cvttime(
-	char		*s)
+	const char	*s)
 {
 	time64_t	i;
 	char		*sp;
@@ -303,7 +303,7 @@ cvttime(
 
 prid_t
 prid_from_string(
-	char		*project)
+	const char	*project)
 {
 	fs_project_t	*prj;
 	unsigned long	prid_long;
@@ -328,7 +328,7 @@ prid_from_string(
 
 uid_t
 uid_from_string(
-	char		*user)
+	const char	*user)
 {
 	struct passwd	*pwd;
 	unsigned long	uid_long;
@@ -349,7 +349,7 @@ uid_from_string(
 
 gid_t
 gid_from_string(
-	char		*group)
+	const char	*group)
 {
 	struct group	*grp;
 	unsigned long	gid_long;
