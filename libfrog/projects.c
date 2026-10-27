@@ -94,7 +94,7 @@ getprent(void)
 
 fs_project_t *
 getprnam(
-	char		*name)
+	const char	*name)
 {
 	fs_project_t	*p = NULL;
 

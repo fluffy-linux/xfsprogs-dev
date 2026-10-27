@@ -20,7 +20,7 @@ typedef struct fs_project {
 extern void setprent(void);
 extern void endprent(void);
 extern fs_project_t *getprent(void);
-extern fs_project_t *getprnam(char *__name);
+extern fs_project_t *getprnam(const char *__name);
 extern fs_project_t *getprprid(prid_t __id);
 
 typedef struct fs_project_path {
