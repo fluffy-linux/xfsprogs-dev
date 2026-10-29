@@ -9,6 +9,7 @@
 /include/platform_defs.h
 /include/builddefs
 /install-sh
+*.su
 
 # magic directory symlinks
 /include/disk
