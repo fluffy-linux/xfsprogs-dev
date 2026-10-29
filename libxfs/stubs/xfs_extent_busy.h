@@ -15,6 +15,9 @@
 	*(busy_gen) = __foo;					\
 	false;							\
 })
-#define xfs_extent_busy_flush(tp,pag,busy_gen,alloc_flags)	((int)(0))
+#define xfs_extent_busy_flush(tp,pag,busy_gen,alloc_flags)	({	\
+	(void)alloc_flags;						\
+	(int)(0);							\
+})
 
 #endif /* __XFS_EXTENT_BUSY_H__ */
