@@ -475,7 +475,7 @@ next_object:
 		/*
 		 * not found, allocate a new entry
 		 */
-		cache_node_allocate(cache, key, &node);
+		error = cache_node_allocate(cache, key, &node);
 		if (node)
 			break;
 
