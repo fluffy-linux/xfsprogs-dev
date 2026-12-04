@@ -6304,7 +6304,8 @@ main(
 	 * Open and validate the device configurations
 	 */
 	open_devices(&cfg, &xi, &zt);
-	validate_overwrite(xi.data.name, force_overwrite);
+	if (!dry_run)
+		validate_overwrite(xi.data.name, force_overwrite);
 	validate_datadev(&cfg, &cli);
 	validate_logdev(&cfg, &cli);
 	validate_rtdev(&cfg, &cli, &zt);
