@@ -1269,10 +1269,11 @@ dir_binval(
 
 /*
  * Unexpected failure during the rebuild will leave the entries in
- * lost+found on the next run
+ * lost+found on the next run.  Returns true if the directory was
+ * reinitialised, so that it has a "." (implicit in shortform) even if
+ * re-adding the entries failed.
  */
-
-static void
+static bool
 longform_dir2_rebuild(
 	struct xfs_mount	*mp,
 	xfs_ino_t		ino,
@@ -1288,6 +1289,7 @@ longform_dir2_rebuild(
 	struct xfs_inode	pip;
 	struct dir_hash_ent	*p;
 	int			done = 0;
+	bool			initialised = false;
 
 	/*
 	 * trash directory completely and rebuild from scratch using the
@@ -1353,6 +1355,7 @@ longform_dir2_rebuild(
 	if (error)
 		do_error(
 	_("dir init failed (%d)\n"), error);
+	initialised = true;
 
 	if (ino == mp->m_sb.sb_rootino)
 		need_root_dotdot = 0;
@@ -1391,18 +1394,11 @@ _("name create failed in ino %" PRIu64 " (%d)\n"), ino, error);
 _("name create failed (%d) during rebuild\n"), error);
 	}
 
-	/*
-	 * If we added too few entries to retain longform, add the extra
-	 * ref for . as this is now a shortform directory.
-	 */
-	if (ip->i_df.if_format == XFS_DINODE_FMT_LOCAL)
-		add_inode_ref(irec, ino_offset);
-
-	return;
+	return true;
 
 out_bmap_cancel:
 	libxfs_trans_cancel(tp);
-	return;
+	return initialised;
 }
 
 
@@ -2485,7 +2481,16 @@ out_fix:
 		libxfs_buf_relse(bp);
 
 	if (!no_modify && (fixit || dotdot_update)) {
-		longform_dir2_rebuild(mp, ino, ip, irec, ino_offset, hashtab);
+		/*
+		 * A reinitialised directory has a '.', implicit in shortform
+		 * and an entry otherwise.  The first pass counted its
+		 * reference above only if it found the entry; the ".." update
+		 * pass counts no links at all.
+		 */
+		if (longform_dir2_rebuild(mp, ino, ip, irec, ino_offset,
+					hashtab) &&
+		    *need_dot && !dotdot_update)
+			add_inode_ref(irec, ino_offset);
 		*num_illegal = 0;
 		*need_dot = 0;
 	} else {
