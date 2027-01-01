@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/sw/python/bin/python3
 
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2018-2024 Oracle.  All rights reserved.
@@ -16,12 +16,15 @@ import sys
 import os
 import argparse
 import signal
-import dbus
 from io import TextIOWrapper
 from pathlib import Path
 from datetime import timedelta
 from datetime import datetime
 from datetime import timezone
+
+# Only the service talks to systemd.
+if 'SERVICE_MODE' in os.environ:
+	import dbus
 
 retcode = 0
 terminate = False
@@ -94,7 +97,7 @@ class scrub_control(object):
 class scrub_subprocess(scrub_control):
 	'''Control object for xfs_scrub subprocesses.'''
 	def __init__(self, mnt, scrub_media):
-		cmd = ['@sbindir@/xfs_scrub']
+		cmd = ['xfs_scrub']
 		if 'SERVICE_MODE' in os.environ:
 			cmd += '@scrub_service_args@'.split()
 		else:

@@ -1,4 +1,4 @@
-#!/bin/sh -f
+#!/sw/bash/bin/sh -f
 #
 # Copyright (c) 2006 Silicon Graphics, Inc.  All Rights Reserved.
 #

@@ -1,4 +1,4 @@
-#!/bin/sh -f
+#!/sw/bash/bin/sh -f
 # SPDX-License-Identifier: GPL-2.0
 # Copyright (c) 2005 Silicon Graphics, Inc.  All Rights Reserved.
 #
@@ -8,7 +8,7 @@ NOBYTES=false
 PREALLOC=false
 VERBOSE=false
 VERSION=false
-XFS_IO=`dirname $0`"/xfs_io -p xfs_mkfile"
+XFS_IO="xfs_io -p xfs_mkfile"
 USAGE="Usage: xfs_mkfile [-npvV] size file..."
 
 while getopts "npvV" c
