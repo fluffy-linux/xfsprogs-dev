@@ -16,7 +16,25 @@
 #include "libfrog/fsproperties.h"
 #include "libfrog/zones.h"
 #include "proto.h"
+#include <dlfcn.h>
 #include <ini.h>
+
+/*
+ * libinih, which reads the file of -c options=, is opened for it.  List it in
+ * an ELF note, so that what packages mkfs.xfs can tell without running it; see
+ * https://uapi-group.org/specifications/specs/elf_dlopen_metadata/.
+ */
+#define LIBINIH		"libinih.so.0"
+#define DLOPEN_NOTE \
+	"[{\"feature\":\"config\",\"description\":\"mkfs.xfs -c options=\"," \
+	"\"priority\":\"recommended\",\"soname\":[\"" LIBINIH "\"]}]"
+static const struct {
+	uint32_t	namesz, descsz, type;
+	char		name[4];
+	char		desc[(sizeof(DLOPEN_NOTE) + 3) / 4 * 4];
+} dlopen_note
+	__attribute__((used, section(".note.dlopen"), aligned(4)))
+	= { 4, sizeof(DLOPEN_NOTE), 0x407c0c0a, "FDO", DLOPEN_NOTE };
 
 /* Convert a quantity of mega/giga/terabytes into units of blocks */
 #define TERABLOCKS(count, blog)	((uint64_t)(count) << (40 - (blog)))
@@ -5746,12 +5764,24 @@ static void
 cfgfile_parse(
 	struct cli_params	*cli)
 {
+	void			*libinih;
+	__typeof__(ini_parse)	*parse = NULL;
 	int			error;
 
 	if (!cli->cfgfile)
 		return;
 
-	error = ini_parse(cli->cfgfile, cfgfile_parse_ini, cli);
+	libinih = dlopen(LIBINIH, RTLD_NOW);
+	if (libinih)
+		parse = dlsym(libinih, "ini_parse");
+	if (!parse) {
+		fprintf(stderr,
+		_("Config file %s needs a library to be read: %s. Aborting.\n"),
+				cli->cfgfile, dlerror());
+		exit(1);
+	}
+
+	error = parse(cli->cfgfile, cfgfile_parse_ini, cli);
 	if (error) {
 		if (error > 0) {
 			fprintf(stderr,
