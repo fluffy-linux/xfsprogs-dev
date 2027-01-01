@@ -25,7 +25,7 @@ if $VERSION ; then
 	exit 0
 fi
 
-shift `expr $OPTIND - 1`
+shift $((OPTIND - 1))
 if [ "$1" = "" ]; then
 	echo $USAGE 1>&2
 	exit 2

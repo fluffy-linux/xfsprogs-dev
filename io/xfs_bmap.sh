@@ -25,7 +25,7 @@ do
 done
 $VERSION && xfs_io -p xfs_bmap -V
 
-shift `expr $OPTIND - 1`
+shift $((OPTIND - 1))
 
 while [ "$1" != "" ]
 do

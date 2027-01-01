@@ -25,7 +25,7 @@ do
 done
 $VERSION && $XFS_IO -V
 
-shift `expr $OPTIND - 1`
+shift $((OPTIND - 1))
 [ "$1" != "" ] || exit 0
 SIZE="$1"
 ERRORS=0
@@ -47,7 +47,7 @@ do
 		$XFS_IO -ftd -c "pwrite -q -S0 -b256k 0 $SIZE" \
 			     -c "truncate $SIZE" -- "$1"
 	fi
-	[ $? -eq 0 ] || ERRORS=`expr $ERRORS + 1`
+	[ $? -eq 0 ] || ERRORS=$((ERRORS + 1))
 	shift
 done
 exit $ERRORS

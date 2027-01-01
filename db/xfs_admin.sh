@@ -98,7 +98,7 @@ case $# in
 		then
 			echo "Running xfs_repair to upgrade filesystem."
 			eval xfs_repair $LOG_OPTS $REPAIR_DEV_OPTS $REPAIR_OPTS "$1"
-			status=`expr $? + $status`
+			status=$(($? + status))
 		fi
 		;;
 	*)	echo $USAGE 1>&2
